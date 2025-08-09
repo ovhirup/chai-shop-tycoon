@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍵 Chai Shop Tycoon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Role Assignment Modal -->
+    <div class="modal" id="role-assignment-modal">
+        <div class="modal-content">
+            <h2>👥 Assign Employee Roles</h2>
+            <p>Assign roles to your employees before opening the shop. You need at least 1 Cook and 1 Cashier.</p>
+            
+            <div class="role-assignments">
+                <div class="employee-assignment">
+                    <div class="employee-info">
+                        <span class="employee-avatar">👨‍🍳</span>
+                        <span class="employee-name">Raj</span>
+                    </div>
+                    <select class="form-control role-select" id="raj-role" data-employee="raj">
+                        <option value="none">None</option>
+                        <option value="cook" selected>Cook</option>
+                        <option value="cashier">Cashier</option>
+                    </select>
+                </div>
+                
+                <div class="employee-assignment">
+                    <div class="employee-info">
+                        <span class="employee-avatar">👩‍💼</span>
+                        <span class="employee-name">Priya</span>
+                    </div>
+                    <select class="form-control role-select" id="priya-role" data-employee="priya">
+                        <option value="none">None</option>
+                        <option value="cook">Cook</option>
+                        <option value="cashier" selected>Cashier</option>
+                    </select>
+                </div>
+
+                <div class="employee-assignment">
+                    <div class="employee-info">
+                        <span class="employee-avatar">👨‍🍳</span>
+                        <span class="employee-name">Kumar</span>
+                    </div>
+                    <select class="form-control role-select" id="kumar-role" data-employee="kumar">
+                        <option value="none" selected>None</option>
+                        <option value="cook">Cook</option>
+                        <option value="cashier">Cashier</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="validation-message" id="role-validation-message"></div>
+            
+            <button class="btn btn--primary btn--full-width" id="save-roles-btn" onclick="window.chaiShopTycoon?.saveRoles()">
+                Save Roles & Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Customer Rating Modal -->
+    <div class="modal hidden" id="rating-modal">
+        <div class="modal-content rating-modal-content">
+            <h2>⭐ Rate Your Service</h2>
+            <div class="customer-rating-info">
+                <div class="rating-customer-avatar" id="rating-customer-avatar">👨‍💼</div>
+                <div class="rating-customer-name" id="rating-customer-name">Office Worker</div>
+                <div class="rating-order" id="rating-order">Masala Chai</div>
+            </div>
+            <div class="star-rating" id="star-rating">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+            </div>
+            <div class="rating-message" id="rating-message">How was your chai experience?</div>
+            <div class="tip-amount" id="tip-amount"></div>
+        </div>
+    </div>
+
+    <!-- Pause Menu Modal -->
+    <div class="modal hidden" id="pause-modal">
+        <div class="modal-content pause-modal-content">
+            <h2>⏸️ Game Paused</h2>
+            <p>Your chai shop is temporarily paused. Choose an option below:</p>
+            
+            <!-- Settings Panel -->
+            <div class="settings-panel">
+                <h4>⚙️ Settings</h4>
+                <div class="settings-row">
+                    <label>🔊 Volume:</label>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5">
+                    <span id="volume-display">50%</span>
+                </div>
+                <div class="settings-row">
+                    <label>⚡ Animation Speed:</label>
+                    <select id="animation-speed" class="form-control">
+                        <option value="0.5">Slow (0.5x)</option>
+                        <option value="1" selected>Normal (1x)</option>
+                        <option value="1.5">Fast (1.5x)</option>
+                        <option value="2">Very Fast (2x)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="pause-menu-buttons">
+                <button class="btn btn--primary btn--full-width" id="resume-btn">
+                    ▶️ Resume Game
+                </button>
+                <button class="btn btn--secondary btn--full-width" id="restart-btn">
+                    🔄 Restart Game
+                </button>
+                <button class="btn btn--secondary btn--full-width" id="save-btn">
+                    💾 Save Game
+                </button>
+                <div class="load-game-section">
+                    <button class="btn btn--secondary btn--full-width" id="load-btn">
+                        📁 Load Game
+                    </button>
+                    <input type="file" id="load-file-input" accept=".json" style="display: none;">
+                </div>
+                <button class="btn btn--outline btn--full-width" id="quit-btn">
+                    🚪 Quit Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Summary Modal -->
+    <div class="modal hidden" id="daily-summary-modal">
+        <div class="modal-content">
+            <h2>📊 Daily Summary</h2>
+            <div id="daily-summary-content">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div class="daily-summary-actions">
+                <button class="btn btn--primary btn--full-width" id="start-new-day-btn">
+                    🌅 Start New Day
+                </button>
+                <button class="btn btn--secondary btn--full-width" id="view-history-btn">
+                    📋 View History
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Research Modal -->
+    <div class="modal hidden" id="research-modal">
+        <div class="modal-content research-modal-content">
+            <h2>🔬 Research Tree</h2>
+            <div class="research-tree" id="research-tree">
+                <!-- Populated by JavaScript -->
+            </div>
+            <button class="btn btn--secondary" id="close-research-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1 class="game-title">🍵 Chai Shop Tycoon</h1>
+                <p class="game-subtitle">Build Your Chai Empire</p>
+                <div class="day-counter">
+                    Day <span id="current-day">1</span>
+                </div>
+                <div class="time-display">
+                    <div class="game-clock" id="game-clock">9:00 AM</div>
+                    <div class="day-period" id="day-period">Morning</div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="shop-controls">
+                    <button class="btn btn--primary shop-control-btn" id="shop-control-btn">
+                        🏪 Open Shop
+                    </button>
+                    <button class="btn btn--warning end-day-btn hidden" id="end-day-btn">
+                        🌙 End Day
+                    </button>
+                </div>
+                <div class="shop-status" id="shop-status">
+                    <span class="status status--error">Closed</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="money-display">
+                    <span class="currency">₹</span>
+                    <span id="player-money">1000000</span>
+                </div>
+                <div class="level-display">
+                    <span>Level <span id="player-level">1</span></span>
+                    <div class="xp-bar">
+                        <div class="xp-progress" id="xp-progress"></div>
+                    </div>
+                </div>
+                <button class="btn btn--secondary pause-btn" id="pause-btn" title="Pause Game (Esc)">
+                    ❚❚
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Left Panel - Chai Menu -->
+            <aside class="chai-menu-panel">
+                <h3>🍵 Chai Menu</h3>
+                <div class="chai-categories" id="chai-categories">
+                    <!-- Dynamically populated -->
+                </div>
+                
+                <div class="research-section">
+                    <h4>🔬 Research</h4>
+                    <button class="btn btn--primary btn--sm" id="open-research-btn">
+                        Open Research Tree
+                    </button>
+                    <div class="research-summary">
+                        <div class="upgrade-status" id="upgrade-status">
+                            <!-- Shows active upgrades -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Panel - Shop & Customer Queue -->
+            <section class="shop-area">
+                <div class="shop-image" id="shop-image">
+                    <div class="shop-facade">
+                        <div class="shop-sign">🍵 CHAI CORNER</div>
+                        <div class="shop-entrance"></div>
+                    </div>
+                </div>
+
+                <!-- Customer Queue -->
+                <div class="queue-container" id="queue-container">
+                    <h4>Customer Queue</h4>
+                    <div class="customer-queue" id="customer-queue">
+                        <div class="no-customers">Shop is closed. Open to serve customers!</div>
+                    </div>
+                </div>
+
+                <!-- Current Customer Being Served -->
+                <div class="current-service" id="current-service">
+                    <h4>Current Service</h4>
+                    <div class="serving-customer" id="serving-customer">
+                        <div class="no-service">No customer being served</div>
+                    </div>
+                </div>
+
+                <!-- Brewing Station -->
+                <div class="brewing-station">
+                    <div class="brewing-kettles" id="brewing-kettles">
+                        <!-- Multiple kettles for parallel brewing -->
+                        <div class="kettle-container" data-kettle-id="1">
+                            <div class="kettle" id="brewing-kettle-1">
+                                <canvas class="brewing-canvas" width="80" height="80"></canvas>
+                                <div class="kettle-water" id="kettle-water-1"></div>
+                                <div class="kettle-steam" id="kettle-steam-1"></div>
+                            </div>
+                            <div class="brewing-progress-bar">
+                                <div class="brewing-progress" id="brewing-progress-1"></div>
+                            </div>
+                            <div class="brewing-status" id="brewing-status-1">Available</div>
+                        </div>
+                        
+                        <div class="kettle-container" data-kettle-id="2">
+                            <div class="kettle" id="brewing-kettle-2">
+                                <canvas class="brewing-canvas" width="80" height="80"></canvas>
+                                <div class="kettle-water" id="kettle-water-2"></div>
+                                <div class="kettle-steam" id="kettle-steam-2"></div>
+                            </div>
+                            <div class="brewing-progress-bar">
+                                <div class="brewing-progress" id="brewing-progress-2"></div>
+                            </div>
+                            <div class="brewing-status" id="brewing-status-2">Available</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Employees & Tickets -->
+            <aside class="right-panel">
+                <div class="employees-section">
+                    <h3>👥 Staff</h3>
+                    <div class="employees-list" id="employees-list"></div>
+                </div>
+                
+                <div class="tickets-section">
+                    <h3>🎫 Ticket Queue</h3>
+                    <div class="tickets-info">
+                        <div class="tickets-count">Active Tickets: <span id="tickets-count">0</span></div>
+                        <div class="auto-brewing-status" id="auto-brewing-status"></div>
+                    </div>
+                    <div class="tickets-list" id="tickets-list">
+                        <div class="no-tickets">No tickets yet...</div>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h4>📊 Daily Stats</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Customers Today:</span>
+                            <span class="stat-value" id="daily-customers">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Daily Revenue:</span>
+                            <span class="stat-value">₹<span id="daily-revenue">0</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Tips:</span>
+                            <span class="stat-value">₹<span id="daily-tips">0</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Reputation:</span>
+                            <span class="stat-value" id="reputation">50/100 ★★★☆☆</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Notifications -->
+        <div class="notifications" id="notifications"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+<link rel="stylesheet" href="skill_patch.css">
+<script defer src="skill_patch.js"></script>
+</html>
+
+
